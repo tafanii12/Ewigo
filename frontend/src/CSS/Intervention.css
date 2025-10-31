@@ -1,0 +1,25 @@
+.bouton-copier {
+    couleur d'arrière-plan : var(--marque--500);
+    couleur : var(--typo--500);
+    justifier-contenu : flex-start ;
+    align-items:centre;
+    rembourrage : 16 px 24 px ;
+    famille de polices : Poppins, sans-serif ;
+    taille de police : 18 px ;
+    poids de police : 600 ;
+    hauteur de ligne : 27 px ;
+    affichage : bloc ;
+  }
+  
+  .bouton-copie.primaire {
+    poids de police : 500 ;
+    affichage : bloc ;
+  }
+  
+  .bouton-copie.primaire:hover {
+    couleur d'arrière-plan : #f18a1a ;
+  }
+  
+  .button-copy.primary:actif {
+    couleur d'arrière-plan : #f29733 ;
+  }

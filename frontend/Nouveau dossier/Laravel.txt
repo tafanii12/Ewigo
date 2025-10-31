@@ -1,0 +1,39 @@
+
+    // Controller Laravel
+public function read()
+    {
+        // Récupérer les interventions avec les colonnes spécifiées
+        $post = test::all(['id', 'email', 'tel', 'immatriculation', 'date', 'probleme']);
+
+        // Retourner les données sous forme de JSON
+        return response()->json($post); // Retourne les données sous forme de JSON
+    }
+
+
+    public function delete($id)
+    {
+        $post = test::find($id);
+
+        if ($post) {
+            $post->delete();
+            return response()->json(['message' => 'Intervention resolved successfully']);
+        }
+
+        return response()->json(['message' => 'Intervention not found'], 404);
+    }
+
+
+//model Laravel
+protected $fillable = [
+        'email',
+        'tel',
+        'immatriculation',
+        'date',
+        'probleme',
+    ];
+
+
+//api
+Route::get('/read', [TestController::class, 'read']);
+
+Route::delete('/delete/{id}', [TestController::class, 'delete']);

@@ -1,0 +1,50 @@
+//Routes api.php
+    Route::post('/test', [//atao eto le controller//::class, 'test']);
+
+
+//migration
+            $table->string('email');
+            $table->string('immatriculation');
+            $table->string('tel');
+            $table->string('date');
+            $table->string('description');
+
+
+//controller
+
+ public function test(Request $request)
+    {
+        try {
+            // Validation des données reçues
+            $validatedData = $request->validate([
+                'email' => 'required|email',
+                'date' => 'required|date',
+                'immatriculation' => 'required|string',
+                'probleme' => 'required|string',
+                'tel' => 'required|string',
+            ]);
+
+            // Création d'un nouvel enregistrement
+            $post = new Test();
+            $post->email = $validatedData['email'];
+            $post->date = $validatedData['date'];
+            $post->immatriculation = $validatedData['immatriculation'];
+            $post->probleme = $validatedData['probleme'];
+            $post->tel = $validatedData['tel'];
+            $post->save();
+
+            return response()->json([
+                'status_code' => 200,
+                'status_message' => 'Le post a été ajouté avec succès',
+                'data' => $post
+            ], 200);
+        } catch (Exception $e) {
+            return response()->json([
+                'status_code' => 500,
+                'status_message' => 'Une erreur est survenue',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+
